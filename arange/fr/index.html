@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arange : planifie les boîtes à lunch de la semaine | Appli Android</title>
+<meta name="description" content="Compose la boîte à lunch, planifie la semaine et la liste de courses s’écrit toute seule. 92 aliments avec des conseils, sans compte, sans publicité et sans internet.">
+<meta name="author" content="Starling Germosen">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#FFF9F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14191C" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sgermosen.com/arange/fr/">
+<link rel="alternate" hreflang="es" href="https://sgermosen.com/arange/">
+<link rel="alternate" hreflang="en" href="https://sgermosen.com/arange/en/">
+<link rel="alternate" hreflang="fr" href="https://sgermosen.com/arange/fr/">
+<link rel="alternate" hreflang="x-default" href="https://sgermosen.com/arange/">
+<link rel="icon" type="image/png" sizes="180x180" href="/assets/img/arange/icon-180.png">
+<link rel="apple-touch-icon" href="/assets/img/arange/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Arange">
+<meta property="og:url" content="https://sgermosen.com/arange/fr/">
+<meta property="og:title" content="Arange : des boîtes à lunch faites avec amour, sans courir">
+<meta property="og:description" content="Compose la boîte à lunch, planifie la semaine et la liste de courses s’écrit toute seule. 92 aliments avec des conseils, sans compte, sans publicité et sans internet.">
+<meta property="og:image" content="https://sgermosen.com/assets/img/arange/share-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MobileApplication",
+      "name": "Arange",
+      "url": "https://sgermosen.com/arange/fr/",
+      "image": "https://sgermosen.com/assets/img/arange/icon-512.png",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Android 7.0+",
+      "description": "Compose la boîte à lunch, planifie la semaine et la liste de courses s’écrit toute seule. 92 aliments avec des conseils, sans compte, sans publicité et sans internet.",
+      "inLanguage": [
+        "es",
+        "en",
+        "fr"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Starling Germosen",
+        "url": "https://sgermosen.com/"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "fr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Combien ça coûte ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rien. Elle est gratuite, sans publicité et sans achats dans l’appli."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Faut-il internet ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. Tout fonctionne hors ligne : elle ne demande même pas l’autorisation d’utiliser internet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment passer mes boîtes sur un autre téléphone ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dans « Sauvegarde », crée un fichier et envoie-le-toi. Sur le nouveau téléphone, installe Arange et récupère ce fichier. Les photos suivent aussi."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Donne-t-elle des conseils médicaux ou nutritionnels ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. Arange t’aide à organiser les repas. En cas d’allergie, vérifie toujours l’étiquette."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Sur quels téléphones fonctionne-t-elle ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sur ceux qui ont Android 7 ou plus récent. Elle est en français, espagnol et anglais, en mode clair ou sombre."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  color-scheme:light dark;
+  --page:#FFF9F2;--surface:#FFF;--muted-surface:#F5EDE3;--line:#EADFD1;
+  --text:#2B2F36;--soft:#5F6672;--primary:#0E748C;--on-primary:#FFF;--tint:#E3F5FA;--tray:#2BB2D4;
+  --good:#24693A;--good-tint:#E4F5E8;--love:#FFF0EC;
+  --empty:#F2FBFD;--Mains:#FFE8D1;--Grains:#FFF1C9;--Protein:#FFDCD6;--Legumes:#F1DFD0;--Vegetables:#D9F1D8;--Fruits:#FFDDE8;--Dairy:#FFF8DC;--Snacks:#EADFF8;--Drinks:#D8ECFB;
+  --shadow:0 18px 40px -18px rgb(43 47 54/.28);
+}
+@media (prefers-color-scheme:dark){:root{
+  --page:#14191C;--surface:#1E2529;--muted-surface:#2A3338;--line:#36424A;
+  --text:#F3F4F6;--soft:#A9B4BB;--primary:#5CC8E2;--on-primary:#062A33;--tint:#163640;--tray:#1F7F98;
+  --good:#8FDDA3;--good-tint:#1D3B27;--love:#33262A;
+  --empty:#1C3038;--Mains:#4B3826;--Grains:#4A4123;--Protein:#4E302C;--Legumes:#443529;--Vegetables:#27432B;--Fruits:#4B2C39;--Dairy:#47432C;--Snacks:#3B304B;--Drinks:#25404F;
+  --shadow:0 18px 40px -18px rgb(0 0 0/.7);
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--text);font:400 1.09rem/1.6 Nunito,system-ui,sans-serif}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.15;text-wrap:balance}
+h1{font-weight:800;font-size:clamp(2.5rem,6.2vw,4.1rem);letter-spacing:-.02em}
+h2{font-weight:800;font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.015em}
+h3{font-weight:800;font-size:1.28rem}
+a{color:var(--primary)}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--primary);outline-offset:3px;border-radius:12px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+section{padding-block:clamp(56px,9vw,104px)}
+.soft{color:var(--soft)}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.3rem;color:inherit;text-decoration:none}
+.brand img{width:40px;height:40px;border-radius:11px}
+.langs{display:flex;gap:4px;font-weight:700;font-size:.95rem}
+.langs a{min-width:44px;min-height:44px;display:grid;place-items:center;border-radius:14px;text-decoration:none;color:var(--soft)}
+.langs a[aria-current]{background:var(--muted-surface);color:var(--text)}
+
+.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(32px,6vw,76px);align-items:center;padding-block:clamp(20px,4vw,56px) clamp(16px,3vw,36px)}
+.hero p.lead{font-size:1.25rem;margin-top:20px;max-width:31em}
+.actions{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:32px}
+.button{display:inline-flex;align-items:center;min-height:56px;padding:0 30px;border-radius:28px;background:var(--primary);color:var(--on-primary);font-weight:700;text-decoration:none}
+.button:hover{filter:brightness(1.08)}
+.soon{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:28px;background:var(--tint);color:var(--primary);font-weight:700}
+.more{font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+
+.try{text-align:center}
+.hint{font-weight:700;color:var(--soft);margin-bottom:12px}
+.handle{width:32%;height:30px;margin:0 auto -4px;border:11px solid var(--tray);border-bottom:0;border-radius:20px 20px 0 0}
+.tray{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(104px,13vw,142px);gap:10px;padding:14px;border-radius:32px;background:var(--tray);box-shadow:var(--shadow)}
+.cell{grid-column:span 2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px;border:0;border-radius:20px;background:var(--empty);color:var(--text);font:700 .95rem/1.2 Nunito,system-ui,sans-serif;cursor:pointer;transition:background-color .25s,transform .15s}
+.cell:first-child{grid-column:span 4}
+.cell:hover{transform:scale(1.02)}
+.cell:active{transform:scale(.97)}
+.cell b{font-size:clamp(2.1rem,4.6vw,3rem);line-height:1.1;font-weight:400}
+.cell.empty b{color:var(--primary);font-weight:600;font-size:3rem;line-height:1}
+.cell.pop b{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(.4)}65%{transform:scale(1.18)}100%{transform:none}}
+.balance{margin-top:16px;min-height:3.6em;display:grid;place-items:center;padding:10px 18px;border-radius:18px;background:var(--good-tint);color:var(--good);font-weight:600}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,52px);margin-top:48px;padding:0;list-style:none}
+.steps li{display:flex;flex-direction:column}
+.steps h3{display:flex;align-items:center;gap:12px;font-size:1.5rem}
+.steps h3 span{flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:13px;background:var(--tray);color:#fff;font-size:1.1rem}
+.steps p{margin:10px 0 24px;color:var(--soft)}
+.phone{margin-top:auto;border:9px solid #2B2F36;border-radius:34px;overflow:hidden;background:#FFF9F2;box-shadow:var(--shadow);aspect-ratio:9/15.2}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top}
+
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:40px;padding:18px;border-radius:38px;background:var(--tray)}
+.bento article{grid-column:span 2;padding:28px 26px 30px;border-radius:24px;background:var(--tone)}
+.bento article:nth-child(1){grid-column:span 4}
+.bento article:nth-child(6){grid-column:span 6}
+.bento .icon{font-size:2.5rem;line-height:1.2}
+.bento h3{margin:10px 0 6px}
+
+.story{display:grid;justify-items:center;text-align:center;gap:18px;padding:clamp(40px,7vw,76px) clamp(24px,7vw,96px);border-radius:38px;background:var(--love)}
+.story .heart{font-size:3rem;line-height:1}
+.story p{font-size:1.25rem;max-width:34em;text-wrap:balance}
+
+.faq{display:grid;grid-template-columns:1fr 1.9fr;gap:20px clamp(28px,5vw,72px);align-items:start}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:68px;font-weight:700;font-size:1.13rem;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--primary);font-weight:600;font-size:1.9rem;line-height:1;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 40px 24px 0;color:var(--soft)}
+.faq h2{padding-top:12px}
+
+footer{border-top:1px solid var(--line);padding-block:32px 44px;color:var(--soft);font-size:1rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}
+footer a{min-height:44px;display:inline-flex;align-items:center}
+
+@media (max-width:860px){
+  .hero,.faq{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:56px;max-width:400px;margin-inline:auto}
+  .steps p{margin-bottom:22px}
+  .bento article,.bento article:nth-child(1),.bento article:nth-child(6){grid-column:span 6}
+}
+@media (max-width:420px){
+  .wrap{width:min(100% - 32px,1120px)}
+  .tray{gap:8px;padding:11px;border-radius:28px}
+  .cell{font-size:.86rem;border-radius:17px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="/arange/fr/"><img src="/assets/img/arange/icon-180.png" width="40" height="40" alt="">Arange</a>
+  <nav class="langs" aria-label="Langue"><a href="/arange/" hreflang="es" lang="es" title="Español">ES</a><a href="/arange/en/" hreflang="en" lang="en" title="English">EN</a><a href="/arange/fr/" hreflang="fr" lang="fr" title="Français" aria-current="page">FR</a></nav>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>Des boîtes à lunch faites avec amour, sans courir</h1>
+      <p class="lead">Compose la boîte, planifie la semaine et répète ce qu’ils préfèrent. Sans compte, sans publicité et sans internet.</p>
+      <div class="actions"><span class="soon">Bientôt sur Google Play</span><a class="more" href="#comment-ca-marche">Voir comment ça marche</a></div>
+    </div>
+    <div class="try">
+      <p class="hint" id="hint">Essaie : touche un espace</p>
+      <div class="handle" aria-hidden="true"></div>
+      <div class="tray" role="group" aria-labelledby="hint"><button type="button" class="cell" style="background-color:var(--Mains)"><b aria-hidden="true">🥪</b>Sandwich à la dinde</button><button type="button" class="cell" style="background-color:var(--Vegetables)"><b aria-hidden="true">🥕</b>Bâtonnets de carotte</button><button type="button" class="cell empty" aria-label="Touche un espace pour choisir l’aliment"><b aria-hidden="true">+</b></button><button type="button" class="cell" style="background-color:var(--Dairy)"><b aria-hidden="true">🧀</b>Dés de fromage</button><button type="button" class="cell empty" aria-label="Touche un espace pour choisir l’aliment"><b aria-hidden="true">+</b></button></div>
+      <p class="balance" aria-live="polite"><span id="balance">🌱 Pour la compléter, tu peux ajouter un fruit.</span></p>
+    </div>
+  </div>
+
+  <section id="comment-ca-marche">
+    <div class="wrap">
+      <h2>C’est aussi simple que ça</h2>
+      <ol class="steps"><li><h3><span aria-hidden="true">1</span>Compose</h3><p>Touche un espace et choisis l’aliment. Arange te dit si la boîte est complète ou ce que tu peux ajouter.</p><div class="phone"><img src="/assets/img/arange/editor-fr.webp" width="720" height="1280" alt="Une boîte en préparation : riz blanc, haricots rouges, salade verte et poulet mijoté" loading="lazy"></div></li><li><h3><span aria-hidden="true">2</span>Planifie</h3><p>Regarde la semaine entière. Une boîte a plu ? Répète-la sur plusieurs jours d’un coup.</p><div class="phone"><img src="/assets/img/arange/plan-fr.webp" width="720" height="1280" alt="Le plan de la semaine, avec la boîte de chaque jour et pour qui elle est" loading="lazy"></div></li><li><h3><span aria-hidden="true">3</span>Achète</h3><p>La liste s’écrit toute seule avec ce qu’il faut pour les boîtes de la semaine.</p><div class="phone"><img src="/assets/img/arange/shopping-fr.webp" width="720" height="1280" alt="La liste de courses de la semaine, classée par groupes" loading="lazy"></div></li></ol>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:0">
+    <h2>Chaque chose dans son espace</h2>
+    <div class="bento"><article style="--tone:var(--Mains)"><div class="icon" aria-hidden="true">🍽️</div><h3>92 aliments avec des conseils</h3><p>Du sandwich de tous les jours au mangú dominicain. Il manque un plat que tu fais à la maison ? Ajoute-le avec son nom.</p></article><article style="--tone:var(--Grains)"><div class="icon" aria-hidden="true">💡</div><h3>11 boîtes déjà pensées</h3><p>Pour le jour où tu manques d’idées.</p></article><article style="--tone:var(--Fruits)"><div class="icon" aria-hidden="true">👧</div><h3>Une pour chacun</h3><p>Si tu prépares pour plusieurs enfants, mets un prénom sur chacune.</p></article><article style="--tone:var(--Dairy)"><div class="icon" aria-hidden="true">🔔</div><h3>Un rappel à temps</h3><p>Tu choisis l’heure. Si la boîte est déjà prête, on ne te dérange pas.</p></article><article style="--tone:var(--Snacks)"><div class="icon" aria-hidden="true">💾</div><h3>Elle te suit partout</h3><p>Fais une sauvegarde et récupère-la sur ton autre téléphone.</p></article><article style="--tone:var(--Vegetables)"><div class="icon" aria-hidden="true">🔒</div><h3>Tes données restent avec toi</h3><p>Tes boîtes, tes notes et tes photos vivent sur ton téléphone. Rien ne passe par un serveur à nous.</p></article></div>
+  </section>
+
+  <section class="wrap" style="padding-top:0">
+    <div class="story">
+      <span class="heart" aria-hidden="true">💛</span>
+      <h2>Faite pour Anilda, et maintenant pour toi</h2>
+      <p>Arange est née des boîtes à lunch que prépare Anilda. Elle a souvent demandé une appli pour l’aider à les organiser, et son mari l’a faite pour elle.</p>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:0">
+    <div class="faq">
+      <h2>Questions fréquentes</h2>
+      <div>
+      <details><summary>Combien ça coûte ?</summary><p>Rien. Elle est gratuite, sans publicité et sans achats dans l’appli.</p></details>
+      <details><summary>Faut-il internet ?</summary><p>Non. Tout fonctionne hors ligne : elle ne demande même pas l’autorisation d’utiliser internet.</p></details>
+      <details><summary>Comment passer mes boîtes sur un autre téléphone ?</summary><p>Dans « Sauvegarde », crée un fichier et envoie-le-toi. Sur le nouveau téléphone, installe Arange et récupère ce fichier. Les photos suivent aussi.</p></details>
+      <details><summary>Donne-t-elle des conseils médicaux ou nutritionnels ?</summary><p>Non. Arange t’aide à organiser les repas. En cas d’allergie, vérifie toujours l’étiquette.</p></details>
+      <details><summary>Sur quels téléphones fonctionne-t-elle ?</summary><p>Sur ceux qui ont Android 7 ou plus récent. Elle est en français, espagnol et anglais, en mode clair ou sombre.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Arange © 2026 · Une appli de <a href="/">Starling Germosen</a></span>
+    <nav aria-label="Arange"><a href="/arange/privacidad/#fr">Confidentialité</a><a href="mailto:sgrysoft@gmail.com">sgrysoft@gmail.com</a></nav>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const cells = [[["🥪", "Sandwich à la dinde", "Mains"], ["🍚", "Riz blanc", "Grains"], ["🌯", "Wrap au thon", "Mains"], ["🥣", "Mangú (purée de plantain)", "Grains"]], [["🥕", "Bâtonnets de carotte", "Vegetables"], ["🥦", "Brocoli", "Vegetables"], ["🥒", "Concombre", "Vegetables"], ["🌽", "Maïs", "Vegetables"]], [["🍇", "Raisin", "Fruits"], ["🍓", "Fraises", "Fruits"], ["🥭", "Mangue", "Fruits"], ["🍉", "Pastèque", "Fruits"]], [["🧀", "Dés de fromage", "Dairy"], ["🥚", "Œuf dur", "Protein"], ["🍗", "Poulet mijoté", "Protein"], ["🥛", "Yaourt", "Dairy"]], [["🍪", "Biscuits", "Snacks"], ["🍿", "Pop-corn", "Snacks"], ["💧", "Eau", "Drinks"]]];
+  const text = {"complete": "🌈 Une boîte complète ! Il y a de l’énergie, des protéines, un fruit et des légumes.", "missing": "🌱 Pour la compléter, tu peux ajouter {0}.", "energy": "de l’énergie (riz, pain, pâtes ou pommes de terre)", "protein": "des protéines", "fruit": "un fruit", "vegetable": "des légumes"};
+  const list = new Intl.ListFormat('fr');
+  const chosen = [0, 0, -1, 0, -1];
+  const buttons = [...document.querySelectorAll('.cell')];
+  const has = (...groups) => chosen.some((option, i) => option >= 0 && groups.includes(cells[i][option][2]));
+
+  function showBalance() {
+    const missing = [];
+    if (!has('Grains', 'Mains')) missing.push(text.energy);
+    if (!has('Protein', 'Legumes', 'Dairy', 'Mains')) missing.push(text.protein);
+    if (!has('Fruits')) missing.push(text.fruit);
+    if (!has('Vegetables')) missing.push(text.vegetable);
+    document.getElementById('balance').textContent = missing.length ? text.missing.replace('{0}', list.format(missing)) : text.complete;
+  }
+
+  buttons.forEach((button, i) => button.addEventListener('click', () => {
+    chosen[i] = (chosen[i] + 1) % cells[i].length;
+    const [emoji, name, group] = cells[i][chosen[i]];
+    button.replaceChildren(Object.assign(document.createElement('b'), { textContent: emoji }), name);
+    button.firstChild.setAttribute('aria-hidden', 'true');
+    button.removeAttribute('aria-label');
+    button.style.backgroundColor = `var(--${group})`;
+    button.className = 'cell';
+    void button.offsetWidth;
+    button.classList.add('pop');
+    showBalance();
+  }));
+})();
+</script>
+</body>
+</html>

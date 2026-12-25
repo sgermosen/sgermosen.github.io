@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arange: planifica las loncheras de la semana | App para Android</title>
+<meta name="description" content="Arma la lonchera, planea la semana y la lista de compras se hace sola. 92 comidas con consejos, sin cuenta, sin anuncios y sin internet.">
+<meta name="author" content="Starling Germosen">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#FFF9F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14191C" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sgermosen.com/arange/">
+<link rel="alternate" hreflang="es" href="https://sgermosen.com/arange/">
+<link rel="alternate" hreflang="en" href="https://sgermosen.com/arange/en/">
+<link rel="alternate" hreflang="fr" href="https://sgermosen.com/arange/fr/">
+<link rel="alternate" hreflang="x-default" href="https://sgermosen.com/arange/">
+<link rel="icon" type="image/png" sizes="180x180" href="/assets/img/arange/icon-180.png">
+<link rel="apple-touch-icon" href="/assets/img/arange/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Arange">
+<meta property="og:url" content="https://sgermosen.com/arange/">
+<meta property="og:title" content="Arange: loncheras con cariño, sin carreras">
+<meta property="og:description" content="Arma la lonchera, planea la semana y la lista de compras se hace sola. 92 comidas con consejos, sin cuenta, sin anuncios y sin internet.">
+<meta property="og:image" content="https://sgermosen.com/assets/img/arange/share-es.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_DO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MobileApplication",
+      "name": "Arange",
+      "url": "https://sgermosen.com/arange/",
+      "image": "https://sgermosen.com/assets/img/arange/icon-512.png",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Android 7.0+",
+      "description": "Arma la lonchera, planea la semana y la lista de compras se hace sola. 92 comidas con consejos, sin cuenta, sin anuncios y sin internet.",
+      "inLanguage": [
+        "es",
+        "en",
+        "fr"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Starling Germosen",
+        "url": "https://sgermosen.com/"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "es",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cuánto cuesta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nada. Es gratis, sin anuncios y sin compras dentro de la app."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Necesita internet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Funciona completa sin conexión: ni siquiera pide permiso para usar internet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo paso mis loncheras a otro teléfono?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En «Copia de seguridad», crea un archivo y envíatelo. En el teléfono nuevo, instala Arange y recupera ese archivo: las fotos van incluidas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Da consejos médicos o de nutrición?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Arange te ayuda a organizar comidas. Si hay alergias en casa, revisa siempre la etiqueta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿En qué teléfonos funciona?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En los que tienen Android 7 o más nuevo. Está en español, inglés y francés, con modo claro y oscuro."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  color-scheme:light dark;
+  --page:#FFF9F2;--surface:#FFF;--muted-surface:#F5EDE3;--line:#EADFD1;
+  --text:#2B2F36;--soft:#5F6672;--primary:#0E748C;--on-primary:#FFF;--tint:#E3F5FA;--tray:#2BB2D4;
+  --good:#24693A;--good-tint:#E4F5E8;--love:#FFF0EC;
+  --empty:#F2FBFD;--Mains:#FFE8D1;--Grains:#FFF1C9;--Protein:#FFDCD6;--Legumes:#F1DFD0;--Vegetables:#D9F1D8;--Fruits:#FFDDE8;--Dairy:#FFF8DC;--Snacks:#EADFF8;--Drinks:#D8ECFB;
+  --shadow:0 18px 40px -18px rgb(43 47 54/.28);
+}
+@media (prefers-color-scheme:dark){:root{
+  --page:#14191C;--surface:#1E2529;--muted-surface:#2A3338;--line:#36424A;
+  --text:#F3F4F6;--soft:#A9B4BB;--primary:#5CC8E2;--on-primary:#062A33;--tint:#163640;--tray:#1F7F98;
+  --good:#8FDDA3;--good-tint:#1D3B27;--love:#33262A;
+  --empty:#1C3038;--Mains:#4B3826;--Grains:#4A4123;--Protein:#4E302C;--Legumes:#443529;--Vegetables:#27432B;--Fruits:#4B2C39;--Dairy:#47432C;--Snacks:#3B304B;--Drinks:#25404F;
+  --shadow:0 18px 40px -18px rgb(0 0 0/.7);
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--text);font:400 1.09rem/1.6 Nunito,system-ui,sans-serif}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.15;text-wrap:balance}
+h1{font-weight:800;font-size:clamp(2.5rem,6.2vw,4.1rem);letter-spacing:-.02em}
+h2{font-weight:800;font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.015em}
+h3{font-weight:800;font-size:1.28rem}
+a{color:var(--primary)}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--primary);outline-offset:3px;border-radius:12px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+section{padding-block:clamp(56px,9vw,104px)}
+.soft{color:var(--soft)}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.3rem;color:inherit;text-decoration:none}
+.brand img{width:40px;height:40px;border-radius:11px}
+.langs{display:flex;gap:4px;font-weight:700;font-size:.95rem}
+.langs a{min-width:44px;min-height:44px;display:grid;place-items:center;border-radius:14px;text-decoration:none;color:var(--soft)}
+.langs a[aria-current]{background:var(--muted-surface);color:var(--text)}
+
+.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(32px,6vw,76px);align-items:center;padding-block:clamp(20px,4vw,56px) clamp(16px,3vw,36px)}
+.hero p.lead{font-size:1.25rem;margin-top:20px;max-width:31em}
+.actions{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:32px}
+.button{display:inline-flex;align-items:center;min-height:56px;padding:0 30px;border-radius:28px;background:var(--primary);color:var(--on-primary);font-weight:700;text-decoration:none}
+.button:hover{filter:brightness(1.08)}
+.soon{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:28px;background:var(--tint);color:var(--primary);font-weight:700}
+.more{font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+
+.try{text-align:center}
+.hint{font-weight:700;color:var(--soft);margin-bottom:12px}
+.handle{width:32%;height:30px;margin:0 auto -4px;border:11px solid var(--tray);border-bottom:0;border-radius:20px 20px 0 0}
+.tray{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(104px,13vw,142px);gap:10px;padding:14px;border-radius:32px;background:var(--tray);box-shadow:var(--shadow)}
+.cell{grid-column:span 2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px;border:0;border-radius:20px;background:var(--empty);color:var(--text);font:700 .95rem/1.2 Nunito,system-ui,sans-serif;cursor:pointer;transition:background-color .25s,transform .15s}
+.cell:first-child{grid-column:span 4}
+.cell:hover{transform:scale(1.02)}
+.cell:active{transform:scale(.97)}
+.cell b{font-size:clamp(2.1rem,4.6vw,3rem);line-height:1.1;font-weight:400}
+.cell.empty b{color:var(--primary);font-weight:600;font-size:3rem;line-height:1}
+.cell.pop b{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(.4)}65%{transform:scale(1.18)}100%{transform:none}}
+.balance{margin-top:16px;min-height:3.6em;display:grid;place-items:center;padding:10px 18px;border-radius:18px;background:var(--good-tint);color:var(--good);font-weight:600}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,52px);margin-top:48px;padding:0;list-style:none}
+.steps li{display:flex;flex-direction:column}
+.steps h3{display:flex;align-items:center;gap:12px;font-size:1.5rem}
+.steps h3 span{flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:13px;background:var(--tray);color:#fff;font-size:1.1rem}
+.steps p{margin:10px 0 24px;color:var(--soft)}
+.phone{margin-top:auto;border:9px solid #2B2F36;border-radius:34px;overflow:hidden;background:#FFF9F2;box-shadow:var(--shadow);aspect-ratio:9/15.2}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top}
+
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:40px;padding:18px;border-radius:38px;background:var(--tray)}
+.bento article{grid-column:span 2;padding:28px 26px 30px;border-radius:24px;background:var(--tone)}
+.bento article:nth-child(1){grid-column:span 4}
+.bento article:nth-child(6){grid-column:span 6}
+.bento .icon{font-size:2.5rem;line-height:1.2}
+.bento h3{margin:10px 0 6px}
+
+.story{display:grid;justify-items:center;text-align:center;gap:18px;padding:clamp(40px,7vw,76px) clamp(24px,7vw,96px);border-radius:38px;background:var(--love)}
+.story .heart{font-size:3rem;line-height:1}
+.story p{font-size:1.25rem;max-width:34em;text-wrap:balance}
+
+.faq{display:grid;grid-template-columns:1fr 1.9fr;gap:20px clamp(28px,5vw,72px);align-items:start}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:68px;font-weight:700;font-size:1.13rem;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--primary);font-weight:600;font-size:1.9rem;line-height:1;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 40px 24px 0;color:var(--soft)}
+.faq h2{padding-top:12px}
+
+footer{border-top:1px solid var(--line);padding-block:32px 44px;color:var(--soft);font-size:1rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}
+footer a{min-height:44px;display:inline-flex;align-items:center}
+
+@media (max-width:860px){
+  .hero,.faq{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:56px;max-width:400px;margin-inline:auto}
+  .steps p{margin-bottom:22px}
+  .bento article,.bento article:nth-child(1),.bento article:nth-child(6){grid-column:span 6}
+}
+@media (max-width:420px){
+  .wrap{width:min(100% - 32px,1120px)}
+  .tray{gap:8px;padding:11px;border-radius:28px}
+  .cell{font-size:.86rem;border-radius:17px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="/arange/"><img src="/assets/img/arange/icon-180.png" width="40" height="40" alt="">Arange</a>
+  <nav class="langs" aria-label="Idioma"><a href="/arange/" hreflang="es" lang="es" title="Español" aria-current="page">ES</a><a href="/arange/en/" hreflang="en" lang="en" title="English">EN</a><a href="/arange/fr/" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>Loncheras con cariño, sin carreras</h1>
+      <p class="lead">Arma la lonchera, planea la semana y repite lo que más les gusta. Sin cuenta, sin anuncios y sin internet.</p>
+      <div class="actions"><span class="soon">Muy pronto en Google Play</span><a class="more" href="#como-funciona">Mira cómo funciona</a></div>
+    </div>
+    <div class="try">
+      <p class="hint" id="hint">Pruébala: toca un espacio</p>
+      <div class="handle" aria-hidden="true"></div>
+      <div class="tray" role="group" aria-labelledby="hint"><button type="button" class="cell" style="background-color:var(--Mains)"><b aria-hidden="true">🥪</b>Sándwich de pavo</button><button type="button" class="cell" style="background-color:var(--Vegetables)"><b aria-hidden="true">🥕</b>Palitos de zanahoria</button><button type="button" class="cell empty" aria-label="Toca un espacio para elegir la comida"><b aria-hidden="true">+</b></button><button type="button" class="cell" style="background-color:var(--Dairy)"><b aria-hidden="true">🧀</b>Queso en cubitos</button><button type="button" class="cell empty" aria-label="Toca un espacio para elegir la comida"><b aria-hidden="true">+</b></button></div>
+      <p class="balance" aria-live="polite"><span id="balance">🌱 Para completarla, puedes agregar fruta.</span></p>
+    </div>
+  </div>
+
+  <section id="como-funciona">
+    <div class="wrap">
+      <h2>Así de simple</h2>
+      <ol class="steps"><li><h3><span aria-hidden="true">1</span>Arma</h3><p>Toca un espacio y elige la comida. Arange te dice si ya está completa o qué puedes sumarle.</p><div class="phone"><img src="/assets/img/arange/editor-es.webp" width="720" height="1280" alt="La lonchera a medio armar: arroz blanco, habichuelas rojas, ensalada verde y pollo guisado" loading="lazy"></div></li><li><h3><span aria-hidden="true">2</span>Planea</h3><p>Mira la semana entera. ¿Una lonchera gustó? Repítela en varios días de una vez.</p><div class="phone"><img src="/assets/img/arange/plan-es.webp" width="720" height="1280" alt="El plan de la semana, con la lonchera de cada día y para quién es" loading="lazy"></div></li><li><h3><span aria-hidden="true">3</span>Compra</h3><p>La lista se hace sola con lo que llevan las loncheras de la semana.</p><div class="phone"><img src="/assets/img/arange/shopping-es.webp" width="720" height="1280" alt="La lista de compras de la semana, ordenada por grupos" loading="lazy"></div></li></ol>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:0">
+    <h2>Cada cosa en su espacio</h2>
+    <div class="bento"><article style="--tone:var(--Mains)"><div class="icon" aria-hidden="true">🍽️</div><h3>92 comidas con consejos</h3><p>Desde el sándwich de siempre hasta el mangú. ¿Falta algo que haces en casa? Agrégalo con su nombre.</p></article><article style="--tone:var(--Grains)"><div class="icon" aria-hidden="true">💡</div><h3>11 loncheras ya pensadas</h3><p>Para el día en que no se te ocurre nada.</p></article><article style="--tone:var(--Fruits)"><div class="icon" aria-hidden="true">👧</div><h3>Una para cada quien</h3><p>Si preparas para varios, ponle nombre a cada una.</p></article><article style="--tone:var(--Dairy)"><div class="icon" aria-hidden="true">🔔</div><h3>Te avisa a tiempo</h3><p>Tú eliges la hora. Si ya está lista, no te interrumpe.</p></article><article style="--tone:var(--Snacks)"><div class="icon" aria-hidden="true">💾</div><h3>Se muda contigo</h3><p>Crea una copia y recupérala en tu otro teléfono.</p></article><article style="--tone:var(--Vegetables)"><div class="icon" aria-hidden="true">🔒</div><h3>Tus datos se quedan contigo</h3><p>Tus loncheras, tus notas y tus fotos viven en tu teléfono. Nada pasa por un servidor nuestro.</p></article></div>
+  </section>
+
+  <section class="wrap" style="padding-top:0">
+    <div class="story">
+      <span class="heart" aria-hidden="true">💛</span>
+      <h2>Hecha para Anilda, y ahora para ti</h2>
+      <p>Arange nació de las loncheras que prepara Anilda. Ella pidió muchas veces una app que la ayudara a organizarlas, y su esposo se la hizo.</p>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:0">
+    <div class="faq">
+      <h2>Preguntas frecuentes</h2>
+      <div>
+      <details><summary>¿Cuánto cuesta?</summary><p>Nada. Es gratis, sin anuncios y sin compras dentro de la app.</p></details>
+      <details><summary>¿Necesita internet?</summary><p>No. Funciona completa sin conexión: ni siquiera pide permiso para usar internet.</p></details>
+      <details><summary>¿Cómo paso mis loncheras a otro teléfono?</summary><p>En «Copia de seguridad», crea un archivo y envíatelo. En el teléfono nuevo, instala Arange y recupera ese archivo: las fotos van incluidas.</p></details>
+      <details><summary>¿Da consejos médicos o de nutrición?</summary><p>No. Arange te ayuda a organizar comidas. Si hay alergias en casa, revisa siempre la etiqueta.</p></details>
+      <details><summary>¿En qué teléfonos funciona?</summary><p>En los que tienen Android 7 o más nuevo. Está en español, inglés y francés, con modo claro y oscuro.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Arange © 2026 · Una app de <a href="/">Starling Germosen</a></span>
+    <nav aria-label="Arange"><a href="/arange/privacidad/#es">Privacidad</a><a href="mailto:sgrysoft@gmail.com">sgrysoft@gmail.com</a></nav>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const cells = [[["🥪", "Sándwich de pavo", "Mains"], ["🍚", "Arroz blanco", "Grains"], ["🌯", "Wrap de atún", "Mains"], ["🥣", "Mangú", "Grains"]], [["🥕", "Palitos de zanahoria", "Vegetables"], ["🥦", "Brócoli", "Vegetables"], ["🥒", "Pepino", "Vegetables"], ["🌽", "Maíz", "Vegetables"]], [["🍇", "Uvas", "Fruits"], ["🍓", "Fresas", "Fruits"], ["🥭", "Mango", "Fruits"], ["🍉", "Sandía", "Fruits"]], [["🧀", "Queso en cubitos", "Dairy"], ["🥚", "Huevo duro", "Protein"], ["🍗", "Pollo guisado", "Protein"], ["🥛", "Yogur", "Dairy"]], [["🍪", "Galletas dulces", "Snacks"], ["🍿", "Palomitas", "Snacks"], ["💧", "Agua", "Drinks"]]];
+  const text = {"complete": "🌈 ¡Lonchera completa! Tiene energía, proteína, fruta y vegetales.", "missing": "🌱 Para completarla, puedes agregar {0}.", "energy": "energía (arroz, pan, pasta o víveres)", "protein": "proteína", "fruit": "fruta", "vegetable": "vegetales"};
+  const list = new Intl.ListFormat('es');
+  const chosen = [0, 0, -1, 0, -1];
+  const buttons = [...document.querySelectorAll('.cell')];
+  const has = (...groups) => chosen.some((option, i) => option >= 0 && groups.includes(cells[i][option][2]));
+
+  function showBalance() {
+    const missing = [];
+    if (!has('Grains', 'Mains')) missing.push(text.energy);
+    if (!has('Protein', 'Legumes', 'Dairy', 'Mains')) missing.push(text.protein);
+    if (!has('Fruits')) missing.push(text.fruit);
+    if (!has('Vegetables')) missing.push(text.vegetable);
+    document.getElementById('balance').textContent = missing.length ? text.missing.replace('{0}', list.format(missing)) : text.complete;
+  }
+
+  buttons.forEach((button, i) => button.addEventListener('click', () => {
+    chosen[i] = (chosen[i] + 1) % cells[i].length;
+    const [emoji, name, group] = cells[i][chosen[i]];
+    button.replaceChildren(Object.assign(document.createElement('b'), { textContent: emoji }), name);
+    button.firstChild.setAttribute('aria-hidden', 'true');
+    button.removeAttribute('aria-label');
+    button.style.backgroundColor = `var(--${group})`;
+    button.className = 'cell';
+    void button.offsetWidth;
+    button.classList.add('pop');
+    showBalance();
+  }));
+})();
+</script>
+</body>
+</html>
