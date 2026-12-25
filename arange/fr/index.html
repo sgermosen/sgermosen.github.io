@@ -63,6 +63,16 @@
       }
     },
     {
+      "@type": "VideoObject",
+      "name": "Arange : des boîtes à lunch faites avec amour, sans courir",
+      "description": "La boîte se remplit, la semaine s’organise et la liste de courses s’écrit toute seule.",
+      "thumbnailUrl": "https://sgermosen.com/assets/img/arange/video-fr.webp",
+      "contentUrl": "https://sgermosen.com/assets/video/arange/arange-fr.mp4",
+      "uploadDate": "2026-12-25T10:00:00-04:00",
+      "duration": "PT21S",
+      "inLanguage": "fr"
+    },
+    {
       "@type": "FAQPage",
       "inLanguage": "fr",
       "mainEntity": [
@@ -178,6 +188,12 @@ section{padding-block:clamp(56px,9vw,104px)}
 .phone{margin-top:auto;border:9px solid #2B2F36;border-radius:34px;overflow:hidden;background:#FFF9F2;box-shadow:var(--shadow);aspect-ratio:9/15.2}
 .phone img{width:100%;height:100%;object-fit:cover;object-position:top}
 
+.film{display:grid;grid-template-columns:1.02fr .98fr;grid-template-rows:1fr 1fr;gap:30px clamp(32px,6vw,76px)}
+.film div{align-self:end}
+.film p{margin-top:18px;max-width:26em;font-size:1.25rem}
+.film .button{place-self:start}
+.film video{grid-area:1/2/3/3;justify-self:center;width:min(340px,100%);height:auto;border-radius:34px;background:#FFF9F2;box-shadow:0 0 0 1px var(--line),var(--shadow)}
+
 .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:40px;padding:18px;border-radius:38px;background:var(--tray)}
 .bento article{grid-column:span 2;padding:28px 26px 30px;border-radius:24px;background:var(--tone)}
 .bento article:nth-child(1){grid-column:span 4}
@@ -204,7 +220,11 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}
 footer a{min-height:44px;display:inline-flex;align-items:center}
 
 @media (max-width:860px){
-  .hero,.faq{grid-template-columns:1fr}
+  .hero,.film,.faq{grid-template-columns:1fr}
+  .film{grid-template-rows:none;justify-items:center}
+  .film div{justify-self:start}
+  .film video{grid-area:auto}
+  .film .button{place-self:center}
   .steps{grid-template-columns:1fr;gap:56px;max-width:400px;margin-inline:auto}
   .steps p{margin-bottom:22px}
   .bento article,.bento article:nth-child(1),.bento article:nth-child(6){grid-column:span 6}
@@ -245,6 +265,19 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
     <div class="wrap">
       <h2>C’est aussi simple que ça</h2>
       <ol class="steps"><li><h3><span aria-hidden="true">1</span>Compose</h3><p>Touche un espace et choisis l’aliment. Arange te dit si la boîte est complète ou ce que tu peux ajouter.</p><div class="phone"><img src="/assets/img/arange/editor-fr.webp" width="720" height="1280" alt="Une boîte complète, prête à enregistrer : riz blanc, haricots rouges, salade verte et poulet mijoté" loading="lazy"></div></li><li><h3><span aria-hidden="true">2</span>Planifie</h3><p>Regarde la semaine entière. Une boîte a plu ? Répète-la sur plusieurs jours d’un coup.</p><div class="phone"><img src="/assets/img/arange/plan-fr.webp" width="720" height="1280" alt="Le plan de la semaine, avec la boîte de chaque jour et pour qui elle est" loading="lazy"></div></li><li><h3><span aria-hidden="true">3</span>Achète</h3><p>La liste s’écrit toute seule avec ce qu’il faut pour les boîtes de la semaine.</p><div class="phone"><img src="/assets/img/arange/shopping-fr.webp" width="720" height="1280" alt="La liste de courses de la semaine, classée par groupes" loading="lazy"></div></li></ol>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:0">
+    <div class="film">
+      <div>
+        <h2>Découvre-la en 21 secondes</h2>
+        <p>La boîte se remplit, la semaine s’organise et la liste de courses s’écrit toute seule.</p>
+      </div>
+      <video controls playsinline preload="none" width="720" height="1280" poster="/assets/img/arange/video-fr.webp" aria-label="Vidéo d’Arange, 21 secondes, en musique et sans voix : une boîte à lunch se remplit, la semaine se planifie et la liste de courses apparaît">
+        <source src="/assets/video/arange/arange-fr.mp4" type="video/mp4">
+      </video>
+      <a class="button" href="https://play.google.com/store/apps/details?id=com.sgermosen.arange">Télécharger sur Google Play</a>
     </div>
   </section>
 

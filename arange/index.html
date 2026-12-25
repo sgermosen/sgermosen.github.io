@@ -63,6 +63,16 @@
       }
     },
     {
+      "@type": "VideoObject",
+      "name": "Arange: loncheras con cariño, sin carreras",
+      "description": "Se arma una lonchera, se planea la semana y la lista de compras se hace sola.",
+      "thumbnailUrl": "https://sgermosen.com/assets/img/arange/video-es.webp",
+      "contentUrl": "https://sgermosen.com/assets/video/arange/arange-es.mp4",
+      "uploadDate": "2026-12-25T10:00:00-04:00",
+      "duration": "PT21S",
+      "inLanguage": "es"
+    },
+    {
       "@type": "FAQPage",
       "inLanguage": "es",
       "mainEntity": [
@@ -178,6 +188,12 @@ section{padding-block:clamp(56px,9vw,104px)}
 .phone{margin-top:auto;border:9px solid #2B2F36;border-radius:34px;overflow:hidden;background:#FFF9F2;box-shadow:var(--shadow);aspect-ratio:9/15.2}
 .phone img{width:100%;height:100%;object-fit:cover;object-position:top}
 
+.film{display:grid;grid-template-columns:1.02fr .98fr;grid-template-rows:1fr 1fr;gap:30px clamp(32px,6vw,76px)}
+.film div{align-self:end}
+.film p{margin-top:18px;max-width:26em;font-size:1.25rem}
+.film .button{place-self:start}
+.film video{grid-area:1/2/3/3;justify-self:center;width:min(340px,100%);height:auto;border-radius:34px;background:#FFF9F2;box-shadow:0 0 0 1px var(--line),var(--shadow)}
+
 .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:40px;padding:18px;border-radius:38px;background:var(--tray)}
 .bento article{grid-column:span 2;padding:28px 26px 30px;border-radius:24px;background:var(--tone)}
 .bento article:nth-child(1){grid-column:span 4}
@@ -204,7 +220,11 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}
 footer a{min-height:44px;display:inline-flex;align-items:center}
 
 @media (max-width:860px){
-  .hero,.faq{grid-template-columns:1fr}
+  .hero,.film,.faq{grid-template-columns:1fr}
+  .film{grid-template-rows:none;justify-items:center}
+  .film div{justify-self:start}
+  .film video{grid-area:auto}
+  .film .button{place-self:center}
   .steps{grid-template-columns:1fr;gap:56px;max-width:400px;margin-inline:auto}
   .steps p{margin-bottom:22px}
   .bento article,.bento article:nth-child(1),.bento article:nth-child(6){grid-column:span 6}
@@ -245,6 +265,19 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
     <div class="wrap">
       <h2>Así de simple</h2>
       <ol class="steps"><li><h3><span aria-hidden="true">1</span>Arma</h3><p>Toca un espacio y elige la comida. Arange te dice si ya está completa o qué puedes sumarle.</p><div class="phone"><img src="/assets/img/arange/editor-es.webp" width="720" height="1280" alt="La lonchera completa, lista para guardar: arroz blanco, habichuelas rojas, ensalada verde y pollo guisado" loading="lazy"></div></li><li><h3><span aria-hidden="true">2</span>Planea</h3><p>Mira la semana entera. ¿Una lonchera gustó? Repítela en varios días de una vez.</p><div class="phone"><img src="/assets/img/arange/plan-es.webp" width="720" height="1280" alt="El plan de la semana, con la lonchera de cada día y para quién es" loading="lazy"></div></li><li><h3><span aria-hidden="true">3</span>Compra</h3><p>La lista se hace sola con lo que llevan las loncheras de la semana.</p><div class="phone"><img src="/assets/img/arange/shopping-es.webp" width="720" height="1280" alt="La lista de compras de la semana, ordenada por grupos" loading="lazy"></div></li></ol>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:0">
+    <div class="film">
+      <div>
+        <h2>Mírala en 21 segundos</h2>
+        <p>Se arma una lonchera, se planea la semana y la lista de compras se hace sola.</p>
+      </div>
+      <video controls playsinline preload="none" width="720" height="1280" poster="/assets/img/arange/video-es.webp" aria-label="Video de Arange, de 21 segundos, con música y sin voz: se arma una lonchera, se planea la semana y sale la lista de compras">
+        <source src="/assets/video/arange/arange-es.mp4" type="video/mp4">
+      </video>
+      <a class="button" href="https://play.google.com/store/apps/details?id=com.sgermosen.arange">Descargar en Google Play</a>
     </div>
   </section>
 
